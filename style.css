@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+}
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  background: pink;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.book img {
+  width: 250px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px pink;
+}
+
+.gift-box {
+  font-size: 80px;
+  cursor: pointer;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  bottom: 0;
+  font-size: 20px;
+  animation: float 4s linear;
+}
+
+@keyframes float {
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}

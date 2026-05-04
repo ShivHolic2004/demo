@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITS SRISHTI BIRTHDAY</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<div class="hearts"></div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="bgMusic/Ed Sheeran-Perfect (Short Version) (mp3cut.net).mp3" type="audio/mp3">
+</audio>
+
+<audio id="voice">
+  <source src="voice.mp3" type="audio/mp3">
+</audio>
+
+<!-- START -->
+<div class="screen active" id="start">
+  <h1>Hey My Lady Love.. ❤️</h1>
+  <p>I made something... only for you 💖</p>
+  <button onclick="start()">Open 💌</button>
+</div>
+
+<!-- STORY -->
+<div class="screen" id="story">
+  <p id="storyText"></p>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="game">
+  <h2>One Question 💖</h2>
+  <p>What is the most special thing for me?</p>
+  <button onclick="correct()">You ❤️</button>
+  <button onclick="wrong()">Others ❌</button>
+</div>
+
+<!-- BOOK -->
+<div class="screen" id="book">
+  <div class="book" onclick="nextPage()">
+    <img id="pageImg" src="images/img1.jpg">
+    <p id="pageText"></p>
+  </div>
+</div>
+
+<!-- GIFT -->
+<div class="screen" id="gift">
+  <div class="gift-box" onclick="openGift()">🎁</div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+  <h1>Happy Birthday My Lady Love Bebluu.. ❤️</h1>
+  <p>
+    You are my peace, my happiness, my everything 💖  
+    I love you more than words can ever explain...
+  </p>
+  <button onclick="playVoice()">Hear My Voice 🎧</button>
+</div>
+
+<script>
+// MUSIC
+const music = document.getElementById("bgMusic");
+
+// SCREEN SWITCH
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// START
+function start(){
+  music.play();
+  show("story");
+  typeStory();
+}
+
+// 💖 LONG STORY (VIBE VERSION)
+const story = `I don’t know where to start...
+
+Maybe from that first moment...
+when you were just another person...
+but somehow... you didn’t feel like one.
+
+There was something different about you...
+something I couldn’t explain...
+
+Slowly... your texts became my habit,
+your smile became my favorite thing,
+and your presence...
+became my peace.
+
+I never planned to fall for you...
+but somehow... I did.
+
+And not just a little...
+I fell deeply...
+completely...
+
+You became my comfort,
+my happiness,
+my safe place...
+
+And today...
+on your special day...
+
+I just want to tell you one thing—
+
+You are the most beautiful part of my life ❤️`;
+
+let i = 0;
+
+function typeStory(){
+  if(i < story.length){
+    document.getElementById("storyText").innerHTML += story.charAt(i);
+    i++;
+    setTimeout(typeStory, 50);
+  } else {
+    setTimeout(() => show("game"), 2000);
+  }
+}
+
+// GAME
+function correct(){
+  show("book");
+}
+
+function wrong(){
+  alert("Nope 😒 Try again! Tu hi hai bugu Choose option YOU");
+}
+
+// 📖 BOOK PAGES
+const pages = [
+  {img:"images/img01first.jpg", text:"The day I saw you ❤️"},
+  {img:"images/img02.jpg", text:"Your smile 😊"},
+  {img:"images/img03.jpg", text:"Our memories 💫"},
+  {img:"images/img04.jpg", text:"My happiness 🌈"},
+  {img:"images/img05.jpg", text:"My peace 🎶"},
+  {img:"images/img06.jpg", text:"My support 🤝"},
+  {img:"images/img07.jpg", text:"My heart 💖"},
+  {img:"images/img08.jpg", text:"Our moments 📸"},
+  {img:"images/img09.jpg", text:"Forever 💕"},
+  {img:"images/img10.jpg", text:"I love you ❤️"}
+];
+
+let p = 0;
+
+function nextPage(){
+  if(p < pages.length){
+    document.getElementById("pageImg").src = pages[p].img;
+    document.getElementById("pageText").innerText = pages[p].text;
+    p++;
+  } else {
+    show("gift");
+  }
+}
+
+// 🎁 GIFT
+function openGift(){
+  show("final");
+}
+
+// 🎧 VOICE
+function playVoice(){
+  document.getElementById("voice").play();
+}
+
+// 💕 HEARTS
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100+"vw";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),4000);
+},500);
+</script>
+
+</body>
+</html>
